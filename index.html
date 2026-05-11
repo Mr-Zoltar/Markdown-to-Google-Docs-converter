@@ -269,6 +269,75 @@
   </style>
 </head>
 <body>
-  <p>Szkielet działa</p>
+
+  <header>
+    <div class="header-inner">
+      <h1>Markdown → Google Docs</h1>
+      <span class="privacy-badge">🔒 100% in your browser — no uploads</span>
+      <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+    </div>
+  </header>
+
+  <!-- Reklama AdSense — góra -->
+  <div class="ad-wrap">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+         data-ad-slot="XXXXXXXXXX"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </div>
+
+  <main class="split">
+
+    <!-- Panel lewy: wejście -->
+    <section class="panel">
+      <div class="panel-header">
+        <span class="panel-label">Markdown</span>
+        <label class="btn-label" for="file-input">📂 Wczytaj plik .md</label>
+        <input type="file" id="file-input" accept=".md,.txt" hidden>
+        <span id="file-error"></span>
+      </div>
+      <textarea
+        id="md-input"
+        placeholder="# Wpisz lub wklej Markdown&#10;&#10;**bold**, *italic*, ~~strike~~&#10;&#10;- lista&#10;- punktowana&#10;&#10;| kol1 | kol2 |&#10;|------|------|&#10;| a    | b    |&#10;&#10;```js&#10;console.log('hello')&#10;```"
+        spellcheck="false"
+        aria-label="Markdown input"
+      ></textarea>
+    </section>
+
+    <!-- Panel prawy: wyjście -->
+    <section class="panel">
+      <div class="panel-header">
+        <span class="panel-label">Podgląd HTML</span>
+        <button id="copy-btn" class="btn" disabled aria-label="Copy to clipboard">
+          📋 Kopiuj do schowka
+        </button>
+      </div>
+      <div id="preview" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <!-- Reklama AdSense — dół -->
+  <div class="ad-wrap">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+         data-ad-slot="YYYYYYYYYY"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+  </div>
+
+  <footer>
+    <a href="privacy.html">Privacy Policy</a> &middot;
+    © 2026 Markdown to Google Docs Converter &middot;
+    Free tool — all processing happens locally in your browser
+  </footer>
+
+  <script>
+    // JS w Task 5
+  </script>
+
 </body>
 </html>
