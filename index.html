@@ -336,7 +336,93 @@
   </footer>
 
   <script>
-    // JS w Task 5
+    /* ── marked.js config ── */
+    marked.setOptions({ breaks: true, gfm: true });
+
+    /* ── DOM refs ── */
+    const mdInput  = document.getElementById('md-input');
+    const preview  = document.getElementById('preview');
+    const copyBtn  = document.getElementById('copy-btn');
+    const fileInput = document.getElementById('file-input');
+    const fileError = document.getElementById('file-error');
+    const themeToggle = document.getElementById('theme-toggle');
+
+    /* ── Rendering ── */
+    function renderMarkdown() {
+      const md = mdInput.value.trim();
+      preview.innerHTML = md ? marked.parse(md) : '';
+      copyBtn.disabled = !md;
+    }
+
+    mdInput.addEventListener('input', renderMarkdown);
+
+    /* ── File upload ── */
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (!/\.(md|txt)$/i.test(file.name)) {
+        fileError.textContent = 'Wybierz plik .md lub .txt';
+        setTimeout(() => { fileError.textContent = ''; }, 3000);
+        fileInput.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        mdInput.value = ev.target.result;
+        renderMarkdown();
+      };
+      reader.readAsText(file, 'UTF-8');
+    });
+
+    /* ── Clipboard copy ── */
+    copyBtn.addEventListener('click', async () => {
+      const html = preview.innerHTML;
+      try {
+        const blob = new Blob([html], { type: 'text/html' });
+        await navigator.clipboard.write([new ClipboardItem({ 'text/html': blob })]);
+        showCopyToast('✅ Skopiowano!');
+      } catch {
+        /* Fallback dla Firefox i starszych przeglądarek */
+        const range = document.createRange();
+        range.selectNodeContents(preview);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        try {
+          document.execCommand('copy');
+          showCopyToast('✅ Skopiowano!');
+        } catch {
+          showCopyToast('Zaznaczono — użyj Ctrl+C');
+        }
+        sel.removeAllRanges();
+      }
+    });
+
+    function showCopyToast(msg) {
+      const original = copyBtn.textContent;
+      copyBtn.textContent = msg;
+      setTimeout(() => { copyBtn.textContent = '📋 Kopiuj do schowka'; }, 2000);
+    }
+
+    /* ── Theme toggle ── */
+    const root = document.documentElement;
+
+    function applyTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+      localStorage.setItem('theme', theme);
+    }
+
+    /* Przywróć zapisany motyw */
+    applyTheme(localStorage.getItem('theme') || 'light');
+
+    themeToggle.addEventListener('click', () => {
+      applyTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+    });
+
+    /* ── Init AdSense ── */
+    (window.adsbygoogle = window.adsbygoogle || []).push({});
+    (window.adsbygoogle = window.adsbygoogle || []).push({});
   </script>
 
 </body>
