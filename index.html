@@ -13,6 +13,7 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
   <!-- marked.js -->
   <script src="https://cdn.jsdelivr.net/npm/marked@9/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
   <style>
     /* ── Custom properties ── */
     :root[data-theme="light"] {
@@ -274,7 +275,7 @@
     <div class="header-inner">
       <h1>Markdown → Google Docs</h1>
       <span class="privacy-badge">🔒 100% in your browser — no uploads</span>
-      <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
+      <button id="theme-toggle" aria-label="Toggle dark/light mode"></button>
     </div>
   </header>
 
@@ -337,7 +338,7 @@
 
   <script>
     /* ── marked.js config ── */
-    marked.setOptions({ breaks: true, gfm: true });
+    marked.use({ breaks: true, gfm: true });
 
     /* ── DOM refs ── */
     const mdInput  = document.getElementById('md-input');
@@ -350,7 +351,7 @@
     /* ── Rendering ── */
     function renderMarkdown() {
       const md = mdInput.value.trim();
-      preview.innerHTML = md ? marked.parse(md) : '';
+      preview.innerHTML = md ? DOMPurify.sanitize(marked.parse(md)) : '';
       copyBtn.disabled = !md;
     }
 
@@ -370,6 +371,10 @@
       reader.onload = (ev) => {
         mdInput.value = ev.target.result;
         renderMarkdown();
+      };
+      reader.onerror = () => {
+        fileError.textContent = 'Nie udało się wczytać pliku.';
+        setTimeout(() => { fileError.textContent = ''; }, 3000);
       };
       reader.readAsText(file, 'UTF-8');
     });
@@ -401,7 +406,7 @@
     function showCopyToast(msg) {
       const original = copyBtn.textContent;
       copyBtn.textContent = msg;
-      setTimeout(() => { copyBtn.textContent = '📋 Kopiuj do schowka'; }, 2000);
+      setTimeout(() => { copyBtn.textContent = original; }, 2000);
     }
 
     /* ── Theme toggle ── */
